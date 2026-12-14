@@ -74,7 +74,7 @@ const membershipLogs = await client.dashboard.logs({
 
 ## analyticsOverview
 
-Returns the organization's analytics overview including member counts, integration coverage, credential counts, and current-week credit usage.
+Returns the organization's analytics overview including member counts, integration coverage, credential counts and recent activity.
 
 <ParamField path="params.limit" type="number" optional>
   Max credential usage log entries. Range: 1–1000. Default: 20.
@@ -92,11 +92,7 @@ console.log(data.active_member_count);              // 8
 console.log(data.configured_integrations_count);    // 6
 console.log(data.total_integrations_count);         // 15
 console.log(data.total_credentials_count);          // 11
-console.log(data.current_week_credit_usage);        // 5432.10
 
-// Subscription details
-console.log(data.subscription.plan_name);   // "Pro"
-console.log(data.subscription.status);      // "active"
 ```
 
 ## analyticsTools

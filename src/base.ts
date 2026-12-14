@@ -323,30 +323,6 @@ export abstract class BaseResource {
     yield* parseSSEStream(response, options?.signal);
   }
 
-  /** Perform a POST SSE stream request. */
-  protected async *streamSSEPost(path: string, body?: unknown, options?: RequestOptions): AsyncGenerator<SSEEvent> {
-    const orgId = this.resolveOrgId(options);
-    const url = this.buildUrl(path, options?.params);
-
-    const response = await this._config.fetch(url, {
-      method: 'POST',
-      headers: {
-        ...this.buildHeaders(orgId, 'application/json'),
-        'Accept': 'text/event-stream',
-      },
-      body: body !== undefined ? JSON.stringify(convertKeysToSnakeCase(body)) : undefined,
-      signal: options?.signal,
-    });
-
-    if (!response.ok) {
-      let errorBody: unknown;
-      try { errorBody = await response.json(); } catch { errorBody = { detail: response.statusText }; }
-      throw createErrorFromStatus(response.status, errorBody, response.headers);
-    }
-
-    yield* parseSSEStream(response, options?.signal);
-  }
-
   /** Upload a file using multipart/form-data. */
   protected async upload<T>(path: string, formData: FormData, options?: RequestOptions): Promise<T> {
     const orgId = this.resolveOrgId(options);

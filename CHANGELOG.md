@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0
+
+- Defaults to the workspace API at `http://localhost:8080/backend`. Set `baseUrl` to your installation's HTTPS origin plus `/backend` for remote use.
+- Removes the retired shared-credential stream and paid seat preview.
+- Aligns dashboard payloads with the self-hosted application's activity and usage fields.
+
 ## 1.0.0 — Big Refactor (backend catch-up)
 
 > Aşamalı (P0–P5) refactor; tam denetim ve plan `BIG_REFACTOR_AUDIT/` altında. Bu sürüm, SDK'yı canlı backend sözleşmesine hizalar ve birden çok **breaking** değişiklik içerir (SSE discriminant `event`→`type`, `PaginatedList` tip değişimi, `InvitationObject` nested, bare-array dönüşler, Templates kaldırımı, `composer.history()`→`list()`). Migrasyon için aşağıdaki bölümlere ve `BIG_REFACTOR_AUDIT/01-MASTER-REFACTOR-PLAN.md`'ye bakın.

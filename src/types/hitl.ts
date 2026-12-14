@@ -23,7 +23,7 @@ export interface ChoiceOption {
 
 /** One way to authenticate when answering a credential request. */
 export interface CredentialAuthOption {
-  auth_type: 'oauth2' | 'api_key' | 'bearer_token' | 'modulex_key' | 'custom';
+  auth_type: 'oauth2' | 'api_key' | 'bearer_token' | 'custom';
   display_name: string;
   fields?: Record<string, unknown>[];
   oauth_initiate_endpoint?: string;

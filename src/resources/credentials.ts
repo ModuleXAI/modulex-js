@@ -4,7 +4,6 @@
  */
 
 import { BaseResource } from '../base';
-import type { SSEEvent } from '../streaming';
 import type { RequestOptions } from '../types';
 import type {
   CredentialListParams,
@@ -203,18 +202,6 @@ export class Credentials extends BaseResource {
         offset: params?.offset,
       },
     });
-  }
-
-  /**
-   * POST /credentials/bulk-modulex-keys/stream — SSE
-   *
-   * Streams bulk ModuleX managed key provisioning events. Each event's
-   * `data` field can be parsed as a {@link ModulexKeyBulkEventData}.
-   *
-   * @remarks Requires admin/owner role on the organization.
-   */
-  bulkModulexKeys(options?: RequestOptions): AsyncGenerator<SSEEvent> {
-    return this.streamSSEPost('/credentials/bulk-modulex-keys/stream', undefined, options);
   }
 
   /**

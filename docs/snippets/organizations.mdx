@@ -69,7 +69,7 @@ for (const llm of result.inactive_llms) {
 
 ## invite
 
-Invites a user to join the organization by email. Enforces the subscription's seat limit.
+Invites a user to join the organization by email. Uses the installation's configured member limit.
 
 <ParamField path="params.invitedEmail" type="string" required>
   Email address of the person to invite.

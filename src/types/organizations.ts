@@ -109,38 +109,6 @@ export interface RoleUpdateResponse {
 }
 
 /**
- * Response from previewing the prorated cost of adding one seat
- * (`POST /organizations/invite/preview`).
- *
- * A discriminated union on `preview_available`:
- * - `false` — preview is not available (e.g. no active subscription); includes a `reason`.
- * - `true` — a prorated cost preview is available with full pricing detail.
- *
- * Wire fields are snake_case to match the backend response.
- */
-export type InvitePreviewResponse =
-  | {
-      preview_available: false;
-      /** Machine-readable reason the preview is unavailable, e.g. `'no_active_subscription'`. */
-      reason: string;
-    }
-  | {
-      preview_available: true;
-      /** Billing interval of the active subscription, e.g. `'month'` or `'year'`. */
-      interval: string;
-      /** The seat count that would result after adding one seat. */
-      new_quantity: number;
-      /** Total amount due, in major currency units (e.g. dollars). */
-      amount_due: number;
-      /** ISO-4217 currency code, e.g. `'usd'`. */
-      currency: string;
-      /** Prorated line amount for the added seat, in major currency units. */
-      proration_line_amount: number;
-      /** `true` if the charge is immediate (annual plans); `false` if billed on the next invoice (monthly). */
-      immediate: boolean;
-    };
-
-/**
  * A single visible model in an integration's model-visibility dropdown.
  *
  * Wire fields are snake_case to match the backend `LLMModelEntry`.

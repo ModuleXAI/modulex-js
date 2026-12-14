@@ -157,42 +157,6 @@ describe('Organizations Resource', () => {
     expect(mockFetch.mock.calls[0][1].method).toBe('DELETE');
   });
 
-  it('should preview invite cost (POST /organizations/invite/preview) with no body — available', async () => {
-    const data = {
-      preview_available: true,
-      interval: 'month',
-      new_quantity: 5,
-      amount_due: 12.5,
-      currency: 'usd',
-      proration_line_amount: 12.5,
-      immediate: false,
-    };
-    mockFetch.mockResolvedValueOnce(jsonResponse(data));
-
-    const result = await client.organizations.invitePreview();
-
-    expect(result.preview_available).toBe(true);
-    if (result.preview_available) {
-      expect(result.new_quantity).toBe(5);
-      expect(result.currency).toBe('usd');
-    }
-    expect(mockFetch.mock.calls[0][0]).toContain('/organizations/invite/preview');
-    expect(mockFetch.mock.calls[0][1].method).toBe('POST');
-    expect(mockFetch.mock.calls[0][1].body).toBeUndefined();
-  });
-
-  it('should preview invite cost — unavailable discriminant', async () => {
-    const data = { preview_available: false, reason: 'no_active_subscription' };
-    mockFetch.mockResolvedValueOnce(jsonResponse(data));
-
-    const result = await client.organizations.invitePreview();
-
-    expect(result.preview_available).toBe(false);
-    if (!result.preview_available) {
-      expect(result.reason).toBe('no_active_subscription');
-    }
-  });
-
   it('should get organization settings (GET /organizations/settings)', async () => {
     const data = {
       llm_model_visibility: {

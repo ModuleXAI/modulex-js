@@ -6,7 +6,7 @@
  *   MODULEX_ORG_ID    — Organization UUID
  *
  * Optional:
- *   MODULEX_BASE_URL          — defaults to https://api.staging.modulex.dev
+ *   MODULEX_BASE_URL          — defaults to http://localhost:8080/backend
  *   MODULEX_TEST_WORKFLOW_ID  — pre-existing workflow for execution tests
  */
 
@@ -19,7 +19,7 @@ import { Modulex } from '../../src/client';
 export const ENV = {
   apiKey: process.env.MODULEX_API_KEY ?? '',
   orgId: process.env.MODULEX_ORG_ID ?? '',
-  baseUrl: process.env.MODULEX_BASE_URL || 'https://api.staging.modulex.dev',
+  baseUrl: process.env.MODULEX_BASE_URL || 'http://localhost:8080/backend',
   testWorkflowId: process.env.MODULEX_TEST_WORKFLOW_ID || '',
 };
 

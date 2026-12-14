@@ -8,20 +8,6 @@ function jsonResponse(data: unknown, status = 200) {
   });
 }
 
-function sseResponse(events: string) {
-  const encoder = new TextEncoder();
-  const stream = new ReadableStream({
-    start(controller) {
-      controller.enqueue(encoder.encode(events));
-      controller.close();
-    },
-  });
-  return new Response(stream, {
-    status: 200,
-    headers: { 'Content-Type': 'text/event-stream' },
-  });
-}
-
 describe('Credentials Resource', () => {
   let mockFetch: ReturnType<typeof vi.fn>;
   let client: Modulex;
@@ -242,31 +228,6 @@ describe('Credentials Resource', () => {
     expect(url).toContain('/credentials/c1/audit');
     expect(url).toContain('limit=20');
     expect(mockFetch.mock.calls[0][1].method).toBe('GET');
-  });
-
-  it('should stream bulk ModuleX-key events (SSE data-only frames, phase discriminant)', async () => {
-    // Bulk stream emits data-only frames. The lifecycle stage is carried in
-    // data.phase (initial_status -> creating -> completed).
-    mockFetch.mockResolvedValueOnce(sseResponse(
-      'data: {"phase":"initial_status","integrations":[{"integration_name":"openai","integration_type":"llm","display_name":"OpenAI","has_modulex_key_credential":false}]}\n\n' +
-      'data: {"phase":"creating","just_created":["openai"]}\n\n' +
-      'data: {"phase":"completed","completed":true,"summary":{"total":1,"created":1,"already_existed":0}}\n\n',
-    ));
-
-    const events: any[] = [];
-    for await (const event of client.credentials.bulkModulexKeys()) {
-      events.push(event);
-    }
-
-    expect(events).toHaveLength(3);
-    expect(events[0].data.phase).toBe('initial_status');
-    expect(events[0].data.integrations[0].integration_name).toBe('openai');
-    expect(events[1].data.phase).toBe('creating');
-    expect(events[1].data.just_created).toEqual(['openai']);
-    expect(events[2].data.phase).toBe('completed');
-    expect(events[2].data.summary.created).toBe(1);
-    expect(mockFetch.mock.calls[0][0]).toContain('/credentials/bulk-modulex-keys/stream');
-    expect(mockFetch.mock.calls[0][1].method).toBe('POST');
   });
 
   it('should create an MCP server credential (camelCase body -> snake_case)', async () => {

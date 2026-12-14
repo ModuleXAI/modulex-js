@@ -14,7 +14,6 @@ import type {
   CancelInvitationResponse,
   RoleUpdateParams,
   RoleUpdateResponse,
-  InvitePreviewResponse,
   SettingsResponse,
   SetModelVisibilityParams,
   SetModelVisibilityResponse,
@@ -122,23 +121,6 @@ export class Organizations extends BaseResource {
       undefined,
       options,
     );
-  }
-
-  /**
-   * POST /organizations/invite/preview
-   *
-   * Previews the prorated cost of adding one seat to the current organization,
-   * for displaying to the user before confirming an invite. The organization is
-   * resolved from the `X-Organization-ID` header, so no request body is sent.
-   *
-   * Returns a discriminated union on `preview_available`: when `false`, the
-   * organization has no active paid subscription (a `reason` is provided); when
-   * `true`, full prorated pricing detail is returned.
-   *
-   * @remarks Admin-only: requires organization admin (or owner) permission.
-   */
-  async invitePreview(options?: RequestOptions): Promise<InvitePreviewResponse> {
-    return this._post<InvitePreviewResponse>('/organizations/invite/preview', undefined, options);
   }
 
   /**

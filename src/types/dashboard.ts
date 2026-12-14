@@ -23,16 +23,6 @@ export interface DashboardErrorEnvelope {
   };
 }
 
-/**
- * Per-organization monthly credit usage, embedded in several analytics payloads.
- */
-export interface CurrentMonthCreditUsage {
-  used_credit: number;
-  max_credit: number;
-  /** ISO-8601 timestamp of the next credit reset, or `null`. */
-  next_reset_date: string | null;
-}
-
 // ---------------------------------------------------------------------------
 // Activity logs
 // ---------------------------------------------------------------------------
@@ -122,16 +112,6 @@ export interface AnalyticsOverviewParams {
 }
 
 /**
- * Billing subscription window for the organization.
- */
-export interface AnalyticsSubscription {
-  /** ISO-8601 start of the current billing period (always present). */
-  current_period_start: string;
-  /** ISO-8601 end of the current billing period (always present). */
-  current_period_end: string;
-}
-
-/**
  * A single credential-usage log row in the overview payload.
  *
  * Unlike the tools/LLM usage rows, overview rows include `auth_type`.
@@ -139,7 +119,7 @@ export interface AnalyticsSubscription {
 export interface OverviewCredentialUsageLog {
   integration_name: string;
   service_name: string;
-  /** Raw auth type of the credential (e.g. `"modulex_key"`, `"oauth2"`). */
+  /** Raw auth type of the credential (e.g. `"api_key"`, `"oauth2"`). */
   auth_type: string;
   credential_display_name: string | null;
   success: boolean;
@@ -157,8 +137,6 @@ export interface AnalyticsOverview {
   configured_integrations_count: number;
   total_integrations_count: number;
   total_credentials_count: number;
-  current_month_credit_usage: CurrentMonthCreditUsage;
-  subscription: AnalyticsSubscription;
   credential_usage_logs: OverviewCredentialUsageLog[];
 }
 
@@ -216,7 +194,7 @@ export interface ToolUsage {
   execution_duration_ms: number | null;
   /** Derived status from the underlying `success` boolean. */
   status: 'success' | 'error';
-  /** Display name (`"Modulex Key"` for managed-key credentials), or `null`. */
+  /** Display name of the credential, or `null`. */
   credential_display_name: string | null;
 }
 
@@ -226,7 +204,6 @@ export interface ToolUsage {
 export interface AnalyticsToolsData {
   total_tool_executions: number;
   current_month_total_tool_executions: number;
-  current_month_credit_usage: CurrentMonthCreditUsage;
   success_rate: number;
   /** Most used action in the period, or `null` when there is none. */
   most_used_action: MostUsedAction | null;
@@ -287,7 +264,7 @@ export interface LLMUsage {
   request_duration: number | null;
   /** Derived status from the underlying `success` boolean. */
   status: 'success' | 'error';
-  /** Display name (`"Modulex Key"` for managed-key credentials), or `null`. */
+  /** Display name of the credential, or `null`. */
   credential_display_name: string | null;
 }
 
@@ -297,7 +274,6 @@ export interface LLMUsage {
 export interface AnalyticsLLMUsageData {
   total_llm_call: number;
   current_month_total_llm_call: number;
-  current_month_credit_usage: CurrentMonthCreditUsage;
   request_success_rate: number;
   total_completion_tokens: number;
   total_prompt_tokens: number;
@@ -356,7 +332,6 @@ export interface DashboardMemberUser {
   updated_at: string | null;
   /** ISO-8601 last-active timestamp; `null` when unset. */
   last_active_at: string | null;
-  current_month_credit_usage: number;
 }
 
 /**
@@ -373,7 +348,6 @@ export interface DashboardInvitationUser {
   created_at: string | null;
   updated_at: null;
   last_active_at: null;
-  current_month_credit_usage: number;
   /** Discriminant flag marking this row as an invitation. */
   is_invitation: true;
   /** Invitation status (e.g. `"pending"`, `"rejected"`, `"expired"`, `"canceled"`). */
