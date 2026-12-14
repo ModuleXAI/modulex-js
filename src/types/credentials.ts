@@ -300,7 +300,7 @@ export interface RefreshDiscoveryResponse {
 export interface InitiateOAuth2Params {
   /** Integration name to start the OAuth2 flow for (e.g. `"github"`). */
   integrationName: string;
-  /** Whether to use ModuleX's managed OAuth app. Defaults to `true` server-side. */
+  /** Whether to use the OAuth app configured by your installation. Defaults to `true` server-side. */
   useModulexOauth?: boolean;
   /** Custom OAuth app config; required when `useModulexOauth` is `false`. */
   customOauthConfig?: Record<string, unknown>;

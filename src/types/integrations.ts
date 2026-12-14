@@ -84,7 +84,7 @@ export interface IntegrationMetadata {
 export interface AuthSchema {
   /** Auth type discriminator (e.g. `"api_key"`, `"oauth2"`). */
   auth_type?: string;
-  /** Whether ModuleX-managed OAuth is available for this provider (oauth2 only). */
+  /** Whether this installation has configured an OAuth app for the provider. */
   supports_modulex_oauth?: boolean;
   /** Whether custom OAuth credentials are supported (oauth2 only). */
   supports_custom_oauth?: boolean;
