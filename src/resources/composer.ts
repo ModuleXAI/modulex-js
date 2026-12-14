@@ -36,7 +36,7 @@ export class Composer extends BaseResource {
    * Returns a run ID that can be used to listen to the SSE stream.
    *
    * Errors: 409 if the chat has a pending HITL question (answer it via
-   * `resume()` first); 402/403/429 for billing/limit gates.
+   * `resume()` first).
    */
   async chat(
     params: ComposerChatParams,

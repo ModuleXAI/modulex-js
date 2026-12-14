@@ -73,7 +73,7 @@ for (const invite of invitations) {
 
 ## acceptInvitation
 
-Accepts a pending organization invitation. Only the invited user (email match) can accept. Enforces organization seat limits.
+Accepts a pending organization invitation. Only the invited user (email match) can accept. Applies the member limit configured by the workspace operator.
 
 <ParamField path="invitationId" type="string" required>
   UUID of the invitation to accept.

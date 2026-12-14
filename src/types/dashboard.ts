@@ -374,7 +374,8 @@ export interface DashboardUsersSuccess {
   organization_id: string;
   users: DashboardUser[];
   invitation_count: number;
-  max_seats: number;
+  /** Workspace member limit set by the operator, or null when unset. */
+  max_seats: number | null;
   total: number;
   total_pages: number;
   current_page: number;

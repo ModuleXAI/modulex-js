@@ -29,7 +29,7 @@ export interface AssistantChatParams {
  * Response from starting or continuing an Assistant chat.
  *
  * Errors: 409 if the chat has a pending HITL question or a run is already in
- * progress; 402/403/429 at the billing gate.
+ * progress.
  */
 export interface AssistantChatResponse {
   status: string;

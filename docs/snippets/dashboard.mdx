@@ -197,8 +197,12 @@ const result = await client.dashboard.users({
   order: 'desc',
 });
 
+if (!result.success) throw new Error("Could not list users");
+
 console.log(`${result.total} users — ${result.invitation_count} pending invitations`);
-console.log(`Seats used: ${result.total} / ${result.max_seats}`);
+if (result.max_seats !== null) {
+  console.log(`Workspace member limit: ${result.max_seats}`);
+}
 
 for (const user of result.users) {
   console.log(`${user.email} (${user.role}) — last active: ${user.last_active_at ?? 'never'}`);

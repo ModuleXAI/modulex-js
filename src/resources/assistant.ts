@@ -34,8 +34,7 @@ export class Assistant extends BaseResource {
    * a run ID to listen on.
    *
    * Errors: 409 if the chat has a pending HITL question or a run is already in
-   * progress (answer via `resume()` / `cancel()` first); 402/403/429 at the
-   * billing gate.
+   * progress. Use `resume()` or `cancel()` to resolve the pending run.
    */
   async chat(
     params: AssistantChatParams,
