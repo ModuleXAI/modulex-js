@@ -12,11 +12,11 @@ describe.skipIf(MISSING_ENV)('Credentials', () => {
     if (!res || typeof res !== 'object') throw new Error('Unexpected response');
   });
 
-  it('POST /credentials — create modulex_key', async () => {
+  it.skipIf(!process.env.MODULEX_TEST_TAVILY_API_KEY)('POST /credentials — create a provider credential', async () => {
     const res = await tracked('POST', '/credentials', () =>
       client.credentials.create({
         integrationName: 'tavily',
-        authType: 'modulex_key',
+        authData: { api_key: process.env.MODULEX_TEST_TAVILY_API_KEY! },
         displayName: `sdk-integ-test-${Date.now()}`,
         makeDefault: false,
       }),
@@ -86,12 +86,11 @@ describe.skipIf(MISSING_ENV)('Credentials', () => {
     }
   });
 
-  it('POST /credentials/test-temporary', async () => {
+  it.skipIf(!process.env.MODULEX_TEST_TAVILY_API_KEY)('POST /credentials/test-temporary', async () => {
     await tracked('POST', '/credentials/test-temporary', () =>
       client.credentials.testTemporary({
-        integrationName: 'openai',
-        authType: 'modulex_key',
-        authData: {},
+        integrationName: 'tavily',
+        authData: { api_key: process.env.MODULEX_TEST_TAVILY_API_KEY! },
       }),
     );
   });

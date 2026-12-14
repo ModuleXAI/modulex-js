@@ -84,16 +84,15 @@ describe('Dashboard Resource', () => {
           configured_integrations_count: 2,
           total_integrations_count: 5,
           total_credentials_count: 4,
-          current_month_credit_usage: {
-            used_credit: 10,
-            max_credit: 100,
-            next_reset_date: null,
-          },
-          subscription: {
-            current_period_start: '2026-06-01T00:00:00Z',
-            current_period_end: '2026-06-30T00:00:00Z',
-          },
-          credential_usage_logs: [],
+          credential_usage_logs: [{
+            integration_name: 'openai',
+            service_name: 'openai',
+            auth_type: 'api_key',
+            credential_display_name: 'OpenAI Key',
+            success: true,
+            executed_at: '2026-01-01T00:00:00Z',
+            user_email: 'a@b.com',
+          }],
         },
       },
       meta: {},
@@ -109,9 +108,7 @@ describe('Dashboard Resource', () => {
 
     if (!result.success) throw new Error('expected success');
     expect(result.data.overview.active_member_count).toBe(3);
-    expect(result.data.overview.subscription.current_period_start).toBe(
-      '2026-06-01T00:00:00Z',
-    );
+    expect(result.data.overview.credential_usage_logs).toHaveLength(1);
   });
 
   it('should fetch tools analytics with period param', async () => {
@@ -121,11 +118,6 @@ describe('Dashboard Resource', () => {
       data: {
         total_tool_executions: 100,
         current_month_total_tool_executions: 20,
-        current_month_credit_usage: {
-          used_credit: 5,
-          max_credit: 50,
-          next_reset_date: null,
-        },
         success_rate: 0.95,
         most_used_action: { action_name: 'send', integration_name: 'slack' },
         configured_integrations_count: 2,
@@ -170,11 +162,6 @@ describe('Dashboard Resource', () => {
       data: {
         total_llm_call: 42,
         current_month_total_llm_call: 10,
-        current_month_credit_usage: {
-          used_credit: 5,
-          max_credit: 50,
-          next_reset_date: null,
-        },
         request_success_rate: 0.9,
         total_completion_tokens: 1000,
         total_prompt_tokens: 2000,
@@ -228,7 +215,6 @@ describe('Dashboard Resource', () => {
           created_at: '2026-01-01T00:00:00Z',
           updated_at: null,
           last_active_at: null,
-          current_month_credit_usage: 5,
         },
       ],
       invitation_count: 0,

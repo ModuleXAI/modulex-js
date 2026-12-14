@@ -91,7 +91,7 @@ const targeted = await client.notifications.create({
   notificationTopic: 'integration',
   message: 'Your OpenAI API key is expiring in 7 days. Please rotate it to avoid service interruption.',
   notifiedTo: 'user-uuid-here',
-  notificationUrl: 'https://app.modulex.io/credentials',
+  notificationUrl: 'http://localhost:8080',
   expiresAt: '2026-03-16T00:00:00Z',
 });
 

@@ -463,7 +463,7 @@ Retrieves pre-formatted context text for RAG pipelines, respecting token limits.
 
 ```typescript
 const { context, query } = await client.knowledge.retrieveContext('kb-uuid-here', {
-  query: 'How does billing work for enterprise plans?',
+  query: 'Where is our onboarding guide?',
   maxTokens: 3000,
   topK: 10,
   minScore: 0.4,

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { Modulex } from '../src/client';
 
 describe('Modulex Client', () => {
@@ -6,9 +6,13 @@ describe('Modulex Client', () => {
     expect(() => new Modulex({ apiKey: '' })).toThrow('API key is required');
   });
 
-  it('should create a client with default config', () => {
-    const client = new Modulex({ apiKey: 'mx_live_test' });
-    expect(client).toBeInstanceOf(Modulex);
+  it('uses the default local workspace API', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValue(Response.json({ id: 'local-user' }));
+    const client = new Modulex({ apiKey: 'mx_live_test', fetch });
+
+    await client.auth.me();
+
+    expect(String(fetch.mock.calls[0][0])).toBe('http://localhost:8080/backend/auth/me');
   });
 
   it('should expose all resource properties', () => {

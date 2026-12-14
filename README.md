@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/node/v/modulex-js.svg)](https://nodejs.org)
 
-Official JavaScript/TypeScript SDK for the [ModuleX](https://modulex.dev) AI workflow orchestration platform.
+Official JavaScript/TypeScript SDK for the [ModuleX](https://modulex.dev) self-hosted AI workspace.
 
 - Zero runtime dependencies
 - Full TypeScript support with exported types
@@ -55,7 +55,7 @@ const client = new Modulex({
 
 ## Authentication
 
-Create an API key from the [ModuleX dashboard](https://app.modulex.dev). API keys use the `mx_live_` prefix.
+Create an API key in **Settings → API keys** on [your ModuleX installation](https://docs.modulex.dev/deploy/overview). API keys use the `mx_live_` prefix.
 
 ```typescript
 const client = new Modulex({
@@ -84,12 +84,14 @@ const workflows = await client.workflows.list({}, {
 const client = new Modulex({
   apiKey: 'mx_live_...',           // Required
   organizationId: 'org-uuid',      // Default org for all requests
-  baseUrl: 'https://api.modulex.dev', // API base URL (default)
+  baseUrl: 'http://localhost:8080/backend', // Default local installation
   timeout: 30_000,                  // Request timeout in ms (default: 30000)
   maxRetries: 3,                    // Retry count for transient errors (default: 3)
   fetch: customFetch,               // Custom fetch implementation
 });
 ```
+
+For a hosted instance, set `baseUrl` to its HTTPS origin followed by `/backend`. Use a server-side client and keep your API key in a secret store.
 
 ## Resources
 
@@ -338,7 +340,7 @@ try {
   if (error instanceof NotFoundError) {
     console.log('Workflow not found');
   } else if (error instanceof RateLimitError) {
-    // Rate-limit + billing errors expose structured fields parsed from the envelope
+    // Request limits expose structured fields parsed from the envelope
     console.log(`Rate limited (${error.code}): ${error.reason}. Retry after ${error.retryAfter}s`);
     console.log(`limit=${error.limit} remaining=${error.remaining} reset=${error.reset}`);
   } else if (error instanceof AuthenticationError) {
@@ -350,7 +352,7 @@ try {
 ```
 
 All `ModulexError` subclasses expose `.code`, `.reason`, and `.layer` when the API
-returns a structured error envelope (e.g. billing/rate-limit denials), in addition
+returns a structured error envelope (e.g. quota and rate limits), in addition
 to `.status`, `.body`, and `.headers`.
 
 The SDK automatically retries requests on transient errors (429, 500, 502, 503) with exponential backoff.

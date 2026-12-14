@@ -300,7 +300,7 @@ export interface RefreshDiscoveryResponse {
 export interface InitiateOAuth2Params {
   /** Integration name to start the OAuth2 flow for (e.g. `"github"`). */
   integrationName: string;
-  /** Whether to use ModuleX's managed OAuth app. Defaults to `true` server-side. */
+  /** Whether to use the OAuth app configured by your installation. Defaults to `true` server-side. */
   useModulexOauth?: boolean;
   /** Custom OAuth app config; required when `useModulexOauth` is `false`. */
   customOauthConfig?: Record<string, unknown>;
@@ -334,54 +334,4 @@ export interface OAuth2InitiateResponse {
   authorization_url: string;
   /** Opaque CSRF/state token correlated with this flow. */
   state: string;
-}
-
-// ---------------------------------------------------------------------------
-// Bulk ModuleX keys — SSE event payloads
-// ---------------------------------------------------------------------------
-
-/**
- * Per-integration status entry emitted in bulk ModuleX-key SSE events.
- */
-export interface ModulexKeyIntegrationStatus {
-  integration_name: string;
-  integration_type: string;
-  display_name: string;
-  /** Whether a ModuleX-managed key credential already exists for this integration. */
-  has_modulex_key_credential: boolean;
-}
-
-/**
- * Summary counts emitted in the terminal (`completed`) bulk ModuleX-key event.
- */
-export interface ModulexKeyBulkSummary {
-  total: number;
-  created: number;
-  already_existed: number;
-}
-
-/**
- * Typed `data` payload of a bulk ModuleX-key provisioning SSE event.
- *
- * Emitted by `POST /credentials/bulk-modulex-keys/stream`. The `phase`
- * field discriminates the lifecycle stage; phase-specific extras are
- * optional and only present on the relevant phases.
- */
-export interface ModulexKeyBulkEventData {
-  /** Lifecycle phase of the bulk provisioning stream. */
-  phase: 'initial_status' | 'creating' | 'retrying' | 'completed';
-  /** Current per-integration statuses. */
-  integrations?: ModulexKeyIntegrationStatus[];
-  /** Whether the overall operation has completed. */
-  completed?: boolean;
-  /** Integrations created during this phase. */
-  just_created?: string[];
-  /** Number of integrations being retried. */
-  retrying_count?: number;
-  /** Final summary counts, present on the `completed` phase. */
-  summary?: ModulexKeyBulkSummary;
-  /** Human-readable status message. */
-  message?: string;
-  /** Error message when a phase fails. */
-  error?: string;
 }

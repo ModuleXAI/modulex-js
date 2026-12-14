@@ -2,8 +2,8 @@
  * Base error class for all ModuleX SDK errors.
  *
  * When the API returns a structured error envelope — either a dict-shaped
- * `detail` (e.g. rate-limit) or a flat top-level `{code, reason, ...}` body
- * (e.g. BillingDenied, which has no `detail` wrapper) — the `code`, `reason`
+ * `detail` (e.g. rate-limit) or a flat top-level `{code, reason, ...}` body,
+ * the `code`, `reason`
  * and `layer` fields are surfaced here for programmatic handling.
  */
 export class ModulexError extends Error {
@@ -11,7 +11,7 @@ export class ModulexError extends Error {
   public readonly code?: string;
   /** Human-readable reason from the API envelope, if present. */
   public readonly reason?: string;
-  /** The layer/subsystem that produced the error (e.g. "billing", "auth"), if present. */
+  /** The layer/subsystem that produced the error (e.g. "rate", "auth"), if present. */
   public readonly layer?: string;
 
   constructor(
@@ -176,8 +176,7 @@ export function createErrorFromStatus(
 /**
  * Extract a structured error envelope from a response body, handling both the
  * dict-shaped `detail` form (e.g. rate-limit: `{ detail: { code, reason, ... } }`)
- * and the flat top-level form (e.g. BillingDenied: `{ code, reason, ... }` with no
- * `detail` wrapper). Returns undefined when the body is not a structured envelope.
+ * and the flat top-level form (`{ code, reason, ... }`). Returns undefined when the body is not a structured envelope.
  * @internal
  */
 function extractErrorEnvelope(body: unknown): Record<string, unknown> | undefined {

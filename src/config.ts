@@ -9,10 +9,8 @@ export interface ModulexConfig {
   organizationId?: string;
 
   /**
-   * Base URL for the ModuleX REST API (the root; routers are mounted at the root
-   * with NO version prefix, so do not append `/api` or `/v1`). Defaults to the
-   * production host. For local development point this at your dev server,
-   * e.g. `http://localhost:8000`.
+   * Workspace API base URL. Defaults to `http://localhost:8080/backend`.
+   * For a hosted installation, append /backend to its HTTPS origin.
    */
   baseUrl?: string;
 
@@ -36,12 +34,8 @@ export interface ResolvedConfig {
   fetch: typeof globalThis.fetch;
 }
 
-/**
- * Default production REST API host. Routers are mounted at the root (no version
- * prefix); the SDK builds request URLs as `baseUrl + path`. Override via
- * `baseUrl` in the client config for staging/local environments.
- */
-export const DEFAULT_BASE_URL = 'https://api.modulex.dev';
+/** Workspace API for the default local ModuleX installation. */
+export const DEFAULT_BASE_URL = 'http://localhost:8080/backend';
 export const DEFAULT_TIMEOUT = 30_000;
 export const DEFAULT_MAX_RETRIES = 3;
 
